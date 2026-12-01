@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: muqrin-api
+    runtime: docker
+    plan: free
+    rootDir: django_project
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DB_SSL
+        value: "True"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: muqrin-web
+    runtime: docker
+    plan: free
+    rootDir: php_frontend
+    envVars:
+      - key: DJANGO_API_URL
+        sync: false
+      - key: DB_SSL
+        value: "True"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
